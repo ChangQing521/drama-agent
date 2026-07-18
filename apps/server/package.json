@@ -1,0 +1,39 @@
+{
+  "name": "@drama-engine/server",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node ../../node_modules/tsx/dist/cli.mjs watch src/index.ts",
+    "build": "node ../../node_modules/typescript/bin/tsc",
+    "lint": "node ../../node_modules/eslint/bin/eslint.js src",
+    "test": "node ../../node_modules/vitest/vitest.mjs run",
+    "db:migrate": "node ../../node_modules/tsx/dist/cli.mjs src/db/migrate.ts",
+    "db:seed": "node ../../node_modules/tsx/dist/cli.mjs src/db/seed.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.6.2",
+    "@volcengine/tos-sdk": "^2.9.1",
+    "better-sqlite3": "^12.11.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "fluent-ffmpeg": "^2.1.3",
+    "hnswlib-node": "^3.0.0",
+    "knex": "^3.3.0",
+    "multer": "^2.0.2",
+    "socket.io": "^4.8.3",
+    "uuid": "^14.0.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/fluent-ffmpeg": "^2.1.28",
+    "@types/multer": "^2.0.0",
+    "@types/supertest": "^6.0.3",
+    "@types/uuid": "^11.0.0",
+    "supertest": "^7.1.0",
+    "tsx": "^4.22.4",
+    "vitest": "^4.1.9"
+  }
+}

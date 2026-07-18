@@ -1,0 +1,23 @@
+{
+  "name": "@drama-engine/desktop",
+  "private": true,
+  "version": "1.0.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "predev": "tsc",
+    "dev": "electron .",
+    "build": "tsc",
+    "pack": "tsc && electron-builder --dir",
+    "dist:win": "tsc && electron-builder --win",
+    "dist:mac": "tsc && electron-builder --mac"
+  },
+  "dependencies": {
+    "@drama-engine/server": "*",
+    "@drama-engine/web": "*"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "typescript": "^5.5.0"
+  }
+}

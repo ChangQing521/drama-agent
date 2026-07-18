@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build all packages
+        run: yarn build
+
+      - name: Build Electron (Windows)
+        if: matrix.os == 'windows-latest'
+        run: yarn workspace @drama-engine/desktop dist:win
+
+      - name: Build Electron (macOS)
+        if: matrix.os == 'macos-latest'
+        run: yarn workspace @drama-engine/desktop dist:mac
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: apps/desktop/dist-electron/*

@@ -1,0 +1,358 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   DramaEngine — Toonflow-inspired Studio Theme
+   Compact, dark production workspace with TDesign-like blue accents.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-void: #070a10;
+  --bg-primary: #0b0f17;
+  --bg-secondary: #111722;
+  --bg-tertiary: #18202d;
+  --bg-elevated: #202b3a;
+  --bg-hover: #26364b;
+  --bg-soft: #0f141e;
+
+  /* Accent */
+  --accent: #2f7cf6;
+  --accent-dim: #1d5fd0;
+  --accent-glow: rgba(47, 124, 246, 0.22);
+  --accent-subtle: rgba(47, 124, 246, 0.12);
+  --secondary: #20c8a6;
+  --secondary-dim: #139f85;
+  --secondary-subtle: rgba(32, 200, 166, 0.12);
+  --violet: #7a83ff;
+  --rose: #d9788d;
+  --td-brand-color: #2f7cf6;
+
+  /* Text */
+  --text-primary: #eef3ff;
+  --text-secondary: #aab6ca;
+  --text-muted: #727b8d;
+  --text-faint: #4d5668;
+  --text-inverse: #17100a;
+
+  /* Semantic */
+  --success: #55b88f;
+  --error: #dd6b72;
+  --warning: #e4b557;
+
+  /* Surface */
+  --border: #273246;
+  --border-subtle: #1c2636;
+  --border-strong: #3b4a63;
+  --border-accent: rgba(47, 124, 246, 0.40);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.28);
+  --shadow-md: 0 10px 24px rgba(0,0,0,0.30);
+  --shadow-lg: 0 20px 70px rgba(0,0,0,0.46);
+  --shadow-glow: 0 0 0 1px rgba(47, 124, 246, 0.18), 0 14px 40px rgba(0,0,0,0.34);
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* Typography */
+  --font-ui: Inter, "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: Inter, "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Sizing */
+  --sidebar-width: 240px;
+  --topbar-height: 52px;
+  --panel-width: 360px;
+}
+
+/* ── Reset & Base ───────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #app {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background:
+    linear-gradient(135deg, rgba(47, 124, 246, 0.07), transparent 32%),
+    linear-gradient(180deg, #101725 0%, var(--bg-primary) 48%, #080b12 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Links ──────────────────────────────────────────────────────────── */
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-dim); }
+
+/* ── Buttons ────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 34px;
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #263348, var(--bg-elevated));
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, #4d94ff, var(--accent));
+  border-color: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 600;
+}
+
+.btn--primary:hover {
+  background: linear-gradient(180deg, #3a86f8, var(--accent-dim));
+  border-color: var(--accent-dim);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.btn--ghost:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn:focus-visible,
+.input:focus-visible {
+  outline: 2px solid rgba(47, 124, 246, 0.32);
+  outline-offset: 2px;
+}
+
+/* ── Inputs ─────────────────────────────────────────────────────────── */
+.input {
+  min-height: 36px;
+  padding: var(--sp-2) var(--sp-3);
+  background: rgba(8, 10, 14, 0.58);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  background: rgba(9, 11, 16, 0.76);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────── */
+.card {
+  background: linear-gradient(180deg, rgba(28, 33, 44, 0.94), rgba(20, 24, 32, 0.96));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.page-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+/* ── Status Dots ────────────────────────────────────────────────────── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-dot--pending { background: var(--text-muted); }
+.status-dot--generating { background: var(--warning); animation: pulse 1.5s infinite; }
+.status-dot--done { background: var(--success); }
+.status-dot--error { background: var(--error); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Film Sprocket Holes (Signature) ────────────────────────────────── */
+.sprocket-holes {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  pointer-events: none;
+}
+
+.sprocket-holes::before,
+.sprocket-holes::after {
+  content: '';
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ── Frame Number (Signature) ───────────────────────────────────────── */
+.frame-number {
+  position: absolute;
+  top: var(--sp-2);
+  left: var(--sp-6);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ── Vue Flow Overrides ─────────────────────────────────────────────── */
+.vue-flow {
+  background: var(--bg-void) !important;
+}
+
+.vue-flow__background {
+  opacity: 0.3;
+}
+
+.vue-flow__background pattern line {
+  stroke: var(--border-subtle) !important;
+}
+
+.vue-flow__controls {
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.vue-flow__controls-button {
+  background: var(--bg-tertiary) !important;
+  border-bottom: 1px solid var(--border) !important;
+  fill: var(--text-secondary) !important;
+}
+
+.vue-flow__controls-button:hover {
+  background: var(--bg-hover) !important;
+  fill: var(--text-primary) !important;
+}
+
+.vue-flow__minimap {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.vue-flow__edge-path {
+  stroke: var(--text-muted) !important;
+  stroke-width: 1.5 !important;
+}
+
+.vue-flow__edge.animated .vue-flow__edge-path {
+  stroke-dasharray: 5;
+  animation: dashdraw 0.5s linear infinite;
+}
+
+@keyframes dashdraw {
+  from { stroke-dashoffset: 10; }
+  to { stroke-dashoffset: 0; }
+}
+
+.vue-flow__handle {
+  width: 8px !important;
+  height: 8px !important;
+  background: var(--bg-elevated) !important;
+  border: 2px solid var(--text-muted) !important;
+  border-radius: 50% !important;
+}
+
+.vue-flow__handle:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* ── Utility ────────────────────────────────────────────────────────── */
+.text-accent { color: var(--accent); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-mono { font-family: var(--font-mono); }
+.font-medium { font-weight: 500; }
+.font-bold { font-weight: 700; }

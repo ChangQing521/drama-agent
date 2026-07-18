@@ -1,0 +1,28 @@
+appId: com.drama-engine.desktop
+productName: DramaEngine
+directories:
+  output: dist-electron
+files:
+  - "dist/**/*"
+  - "package.json"
+extraResources:
+  - from: "../server/dist"
+    to: "server/dist"
+  - from: "../web/dist"
+    to: "web/dist"
+  - from: "../../data/skills"
+    to: "data/skills"
+win:
+  target:
+    - nsis
+    - portable
+  icon: "build/icon.ico"
+mac:
+  target:
+    - dmg
+  icon: "build/icon.icns"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true

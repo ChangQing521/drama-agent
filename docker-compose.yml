@@ -1,0 +1,12 @@
+services:
+  drama-engine:
+    build: .
+    ports:
+      - "5679:5679"
+    volumes:
+      - ./data/projects:/app/data/projects
+      - ./data/drama.db:/app/data/drama.db
+    environment:
+      - NODE_ENV=production
+      - PORT=5679
+    restart: unless-stopped
