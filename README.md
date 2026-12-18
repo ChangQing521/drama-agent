@@ -1,99 +1,90 @@
-# DramaEngine
+<div align="center">
+  <h1>DramaEngine · AI 短剧工作台</h1>
+  <p>从一集剧本拆出角色、场景和分镜，在同一张画布上调整镜头，再逐镜生成图片和视频。</p>
+  <p>
+    <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white">
+    <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3-18775A?style=flat-square&amp;logo=vuedotjs&amp;logoColor=white">
+    <img alt="Node.js" src="https://img.shields.io/badge/Node.js-365A31?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white">
+    <img alt="SQLite" src="https://img.shields.io/badge/SQLite-064B72?style=flat-square&amp;logo=sqlite&amp;logoColor=white">
+  </p>
+</div>
 
-人机协同的 AI 短剧开源引擎。Agent 自动拆剧本、生分镜，用户在无限画布上精修，记忆系统保证长剧集角色一致性。
+## 从两条相邻的分镜开始
 
-## 特性
+假设第一镜是人物从站台走进车厢，第二镜是车厢内的近景。先把人物的衣着和随身道具整理成角色与道具资料，再给两个镜头分别写景别和动作。生成第一镜后，可以把选中的画面作为下一镜的参考，检查服饰、光线和动作能否衔接。
 
-- **三层 Agent**: 决策层 -> 执行层 -> 监督层，自动拆解剧本生成分镜
-- **无限画布**: Vue Flow 节点式编辑，支持分镜、角色、场景、道具、媒体、记忆 6 种节点类型
-- **记忆系统**: ONNX 本地向量嵌入 + HNSW 索引，三层记忆（短期消息 -> 自动摘要 -> RAG 检索）
-- **多提供商**: 通过 Vercel AI SDK 统一接入 10+ AI 提供商，支持自动降级链
-- **本地优先**: 数据不出本机，ONNX 推理完全离线
-- **桌面 + Docker**: Electron 桌面应用 + Docker 容器部署
-
-## 快速开始
-
-### Docker 部署
-
-```bash
-docker-compose up -d
-# 访问 http://localhost:5679
+```mermaid
+flowchart LR
+    A[分集剧本] --> B[Agent 拆解]
+    B --> C[角色与场景资料]
+    B --> D[分镜草稿]
+    C --> E[画布精修]
+    D --> E
+    E --> F[图像与视频任务]
+    F --> G[逐镜检查]
+    G -->|需要调整| E
 ```
 
-### 桌面端
+| 制作环节 | 工作台能做什么 |
+| --- | --- |
+| 整理剧本 | 粘贴文本或导入 TXT、Markdown、DOCX，按集管理剧本 |
+| 拆解和审阅 | 决策 Agent 分派任务，执行器处理剧本、导演设计、资产和分镜，监督 Agent 返回修改意见 |
+| 调整镜头 | 在 Vue Flow 画布上查看角色、场景、道具、分镜和媒体节点，手动调整镜头内容 |
+| 生成素材 | 调用图像生成接口，按分镜批量提交 Seedance 视频任务，查询进度、取消或重试 |
+| 衔接镜头 | 在串行任务中把上一步的图像或视频作为下一步的多模态参考 |
 
-1. 从 [Releases](https://github.com/DramaEngine/drama-engine/releases) 下载最新版本
-2. Windows: 运行 `.exe` 安装程序或使用 Portable 版本
-3. macOS: 打开 `.dmg` 文件并拖入 Applications
-4. 启动后创建项目 -> 导入剧本 -> Agent 自动生成分镜
+## 本地启动
 
-### 开发环境
+建议使用 Node.js 24 和 Yarn Classic 1.22.22。SQLite 与向量索引依赖原生模块，如果安装时需要本地编译，请准备 Python 和 C++ 构建工具。提取视频尾帧还需要 FFmpeg。
+
+在仓库根目录安装依赖并构建共享包。
 
 ```bash
-# 安装依赖
 yarn install
-
-# 启动开发服务 (server + web)
-yarn dev
-
-# 仅启动后端
-yarn dev:server
-
-# 仅启动前端
-yarn dev:web
-
-# 数据库迁移
-yarn db:migrate
+yarn workspace @drama-engine/shared build
 ```
 
-访问 http://localhost:3013 打开前端，后端运行在 http://localhost:5679。
-
-### findcg gpt-image-2
-
-服务端启动时可通过环境变量自动注册 findcg 图像提供商：
+打开两个终端，分别在仓库根目录运行以下命令。
 
 ```bash
-FINDCG_API_KEY=your-key yarn dev:server
+# 终端一，启动 API 并自动执行数据库迁移
+yarn workspace @drama-engine/server dev
 ```
 
-可选配置：`FINDCG_BASE_URL`（默认 `https://www.findcg.com/v1`）和
-`FINDCG_IMAGE_MODEL`（默认 `gpt-image-2`）。生成的 base64 图片会保存到
-`data/projects/<projectId>/generated`，并通过 `/storage/...` 提供访问。
-
-## 技术栈
-
-| 层级 | 技术 |
-|------|------|
-| 前端 | Vue 3.5 + TypeScript + Vite 5 + Vue Flow + TDesign Vue Next |
-| 后端 | Express 5 + TypeScript + SQLite + Knex.js + Socket.IO + Zod v4 |
-| 记忆 | ONNX Runtime Web (all-MiniLM-L6-v2) + HNSW 向量索引 |
-| AI | Vercel AI SDK v6（统一多提供商接入） |
-| 桌面 | Electron（可选，核心逻辑浏览器可运行） |
-| 构建 | Turborepo + Yarn Workspaces |
-| 部署 | Docker / Electron |
-
-## 项目结构
-
-```
-drama-engine/
-  apps/
-    server/           # Express 5 后端
-    web/              # Vue 3 前端
-    desktop/          # Electron 壳（可选）
-  packages/
-    shared/           # 前后端共享类型和常量
-    config/           # 共享配置
-  data/
-    models/           # ONNX 模型文件
-    skills/           # Agent Skill Markdown 文件
-    projects/         # 项目资产（运行时生成）
+```bash
+# 终端二，启动网页工作台
+yarn workspace @drama-engine/web dev
 ```
 
-## 文档
+打开 [工作台](http://localhost:3013) 创建项目。若页面无法加载数据，先检查 [API 健康状态](http://127.0.0.1:5679/api/health)。开发服务器会把 `/api` 和 `/storage` 请求转发到后端。
 
-- [API 文档](docs/API.md) -- 所有 REST API 端点说明
-- [开发指南](docs/DEVELOPMENT.md) -- 环境搭建、项目结构、编码规范
+## 配置生成服务
 
-## 许可证
+可以先导入剧本、整理项目，再按需配置模型。用本机 API 客户端向 `http://127.0.0.1:5679/api/providers` 发送 JSON 格式的 `POST` 请求，按类型分别登记服务。请求字段为服务名称 `name`、类别 `category`、配置对象 `config` 和个人凭证 `apiKey`。要将该服务设为同类默认值，可添加 `isDefault` 并设为 `true`。
 
-MIT
+| 类别 | 配置和请求路径 |
+| --- | --- |
+| `text` | 填入 `config.model` 和 `config.baseUrl`，文本客户端会追加 `/v1/chat/completions` |
+| `image` | 填入 `config.model` 和 `config.baseUrl`，图像客户端会追加 `/images/generations`。如服务需要版本号，请在地址中包含版本号 |
+| `video` | 使用已开通的 Seedance 模型，在 `config.model` 中填写模型标识。视频适配器负责提交任务和轮询结果 |
+
+视频参考素材需要服务端可读取的 HTTP(S) 地址或 `asset://` 标识。本机文件路径不能直接用作远程视频参考。先试跑一个镜头，确认模型权限、参考素材和输出比例，再提交整批任务。
+
+## 数据与隐私
+
+按上述工作区命令启动时，后端会在 `apps/server/data/` 下创建 `app-config.json`，项目媒体位于该目录下的 `projects/`。默认 SQLite 数据库位于仓库根目录的 `data/drama.db`。请将本地配置、数据库和项目媒体排除在版本控制之外。
+
+服务默认仅监听本机。调用外部模型会把相应的文本或参考素材发给所选服务商，并可能产生费用。配置对象存储前，请确认生成结果的访问权限。
+
+## 开发导航
+
+| 路径 | 内容 |
+| --- | --- |
+| [apps/web/src/views](apps/web/src/views) | 项目、剧本、资产、画布和任务界面 |
+| [apps/server/src/agents](apps/server/src/agents) | 任务决策、执行与审阅 |
+| [data/skills](data/skills) | 按决策、执行、监督分类的提示词文件 |
+| [apps/server/src/ai](apps/server/src/ai) | 文本、图像和视频服务适配器 |
+| [apps/server/src/canvas](apps/server/src/canvas) | 镜头串联与尾帧处理 |
+| [apps/server/src/routes/provider.ts](apps/server/src/routes/provider.ts) | 模型服务配置接口和参数校验 |
+
+在仓库根目录运行 `yarn test` 执行测试，运行 `yarn build` 构建各工作区。
