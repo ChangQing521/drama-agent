@@ -9,6 +9,17 @@
   </p>
 </div>
 
+<p align="center">
+  <a href="docs/screenshots/canvas.png"><img src="docs/screenshots/canvas.png" alt="提示词工作台中选择分镜，核对相邻镜头的描述与视频生成参数" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="项目概览，查看剧集、资产和制作进度" width="49%"></a>
+  <a href="docs/screenshots/tasks.png"><img src="docs/screenshots/tasks.png" alt="任务队列，检查生成进度和待复核的结果" width="49%"></a>
+</p>
+
+<p align="center"><em>本地工作台使用虚构剧本《雾港来信》和模拟接口数据，展示从分镜编辑到任务复核的流程。</em></p>
+
 ## 从两条相邻的分镜开始
 
 假设第一镜是人物从站台走进车厢，第二镜是车厢内的近景。先把人物的衣着和随身道具整理成角色与道具资料，再给两个镜头分别写景别和动作。生成第一镜后，可以把选中的画面作为下一镜的参考，检查服饰、光线和动作能否衔接。
@@ -37,9 +48,11 @@ flowchart LR
 
 建议使用 Node.js 24 和 Yarn Classic 1.22.22。SQLite 与向量索引依赖原生模块，如果安装时需要本地编译，请准备 Python 和 C++ 构建工具。提取视频尾帧还需要 FFmpeg。
 
-在仓库根目录安装依赖并构建共享包。
+克隆项目，安装依赖并构建共享包。
 
 ```bash
+git clone https://github.com/ChangQing521/drama-agent.git
+cd drama-agent
 yarn install
 yarn workspace @drama-engine/shared build
 ```
